@@ -418,7 +418,7 @@ class Transistor:
             self.wp.e_off_meas_fit = None
 
         # gate charge for the recommended gate voltages
-        self.wp.q_gate = self.calc_q_gate(v_g_min=None, v_g_max=v_g)
+        self.wp.q_gate, self.wp.v_g_on, self.wp.v_g_off = self.calc_q_gate(v_g_off=None, v_g_on=v_g)
 
     def init_loss_matrices(self):
         """Experimental."""
@@ -506,29 +506,29 @@ class Transistor:
 
         return np.array([self.c_oss[0].graph_v_c[0], charge_cumtrapz])
 
-    def calc_q_gate(self, v_g_min: float | None = None, v_g_max: float | None = None) -> np.array:
+    def calc_q_gate(self, v_g_off: float | None = None, v_g_on: float | None = None) -> np.array:
         """
         Calculate the gate charge, given on the gate voltages.
 
-        :param v_g_min: gate voltage at turn-off
-        :type v_g_min: float
-        :param v_g_max: gate voltage at turn-on
-        :type v_g_max: float
+        :param v_g_off: gate voltage at turn-off
+        :type v_g_off: float
+        :param v_g_on: gate voltage at turn-on
+        :type v_g_on: float
         """
-        if v_g_min is None:
-            v_g_min = self.switch.charge_curve[0].graph_q_v[1][0]
-        if v_g_max is None:
-            v_g_max = self.switch.charge_curve[0].graph_q_v[1][-1]
+        if v_g_off is None:
+            v_g_off = self.switch.charge_curve[0].graph_q_v[1][0]
+        if v_g_on is None:
+            v_g_on = self.switch.charge_curve[0].graph_q_v[1][-1]
 
         q_g = self.switch.charge_curve[0].graph_q_v[0]
         v_g = self.switch.charge_curve[0].graph_q_v[1]
 
-        q_g_at_v_min = np.interp(v_g_min, v_g, q_g)
-        q_g_at_v_max = np.interp(v_g_max, v_g, q_g)
+        q_g_at_v_min = np.interp(v_g_off, v_g, q_g)
+        q_g_at_v_max = np.interp(v_g_on, v_g, q_g)
 
         q_gate = q_g_at_v_max - q_g_at_v_min
 
-        return q_gate
+        return q_gate, v_g_on, v_g_off
 
     def plot_v_eoss(self, buffer_req: bool = False):
         """
@@ -2162,6 +2162,8 @@ class Transistor:
             self.graph_v_qoss = None
             self.parallel_transistors = None
             self.q_gate = None
+            self.v_g_on = None
+            self.v_g_off = None
 
     def validate_transistor(self) -> dict:
         """
