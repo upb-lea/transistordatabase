@@ -129,6 +129,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#transistordatabase.transistor.Transistor.quickstart_wp"><code class="docutils literal notranslate"><span class="pre">Transistor.quickstart_wp()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#transistordatabase.transistor.Transistor.calc_v_eoss"><code class="docutils literal notranslate"><span class="pre">Transistor.calc_v_eoss()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#transistordatabase.transistor.Transistor.calc_v_qoss"><code class="docutils literal notranslate"><span class="pre">Transistor.calc_v_qoss()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transistordatabase.transistor.Transistor.calc_q_gate"><code class="docutils literal notranslate"><span class="pre">Transistor.calc_q_gate()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#transistordatabase.transistor.Transistor.plot_v_eoss"><code class="docutils literal notranslate"><span class="pre">Transistor.plot_v_eoss()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#transistordatabase.transistor.Transistor.plot_v_qoss"><code class="docutils literal notranslate"><span class="pre">Transistor.plot_v_qoss()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#transistordatabase.transistor.Transistor.plot_v_coss"><code class="docutils literal notranslate"><span class="pre">Transistor.plot_v_coss()</span></code></a></li>
@@ -910,6 +911,20 @@ values to the pre-existed types stored in the form of ‘housing.txt’ and ‘m
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="transistordatabase.transistor.Transistor.calc_q_gate">
+<span class="sig-name descname"><span class="pre">calc_q_gate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v_g_off</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v_g_on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">array</span></span></span><a class="headerlink" href="#transistordatabase.transistor.Transistor.calc_q_gate" title="Link to this definition"></a></dt>
+<dd><p>Calculate the gate charge, given on the gate voltages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>v_g_off</strong> (<em>float</em>) – gate voltage at turn-off</p></li>
+<li><p><strong>v_g_on</strong> (<em>float</em>) – gate voltage at turn-on</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="transistordatabase.transistor.Transistor.plot_v_eoss">
 <span class="sig-name descname"><span class="pre">plot_v_eoss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">buffer_req</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#transistordatabase.transistor.Transistor.plot_v_eoss" title="Link to this definition"></a></dt>
 <dd><p>Plot v_eoss with method calc_v_eoss.</p>
@@ -1638,6 +1653,11 @@ for specific boundary conditions, so that the same variable is always accessed i
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="transistordatabase.transistor.Transistor.WP.q_gate">
+<span class="sig-name descname"><span class="pre">q_gate</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#transistordatabase.transistor.Transistor.WP.q_gate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
